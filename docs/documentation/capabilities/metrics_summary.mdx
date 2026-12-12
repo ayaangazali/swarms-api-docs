@@ -43,6 +43,16 @@ The endpoint returns a JSON object with the following fields:
 }
 ```
 
+## Errors
+
+| Status | When | Body |
+| --- | --- | --- |
+| `401` | Missing, unknown, revoked or malformed API key | |
+| `429` | Rate limit exceeded | |
+| `503` | The usage database could not be read | `{"detail": "Failed to retrieve metrics summary. Try again shortly."}`, or `Failed to retrieve agents. Try again shortly.` when the agent lookup fails |
+
+A `503` is safe to retry. The response never includes the underlying database error.
+
 ## Use Cases
 
 - **Usage dashboards**: Populate headline tiles (executions, success rate, unique agents) from a single request.
