@@ -1344,7 +1344,7 @@ The 4xx and 503 errors above are returned before the agent runs, so nothing is c
 
 ### Provider errors
 
-When the model provider fails the call, the API returns the provider's reason instead of an empty result. Nothing is charged:
+When the model provider fails the call, the API returns the provider's reason, both when the run comes back empty and when the failure is raised during the run, instead of a `500`. In `/v1/agent/batch/completions` the same status and message appear in that request's result entry. Nothing is charged:
 
 | Status | When | Message |
 |--------|------|---------|
