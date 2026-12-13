@@ -151,13 +151,13 @@ The run is logged with `cut_off: true` and the output streamed so far. Fetch it 
 | Fee | Price | Applies to |
 |-----|-------|------------|
 | **Agent cost** | \$0.01 per agent in the request, except agents on an OpenRouter free model | Swarm completions (including streaming and batch), graph workflow, batched grid workflow |
-| **Auto Agent Builder** | \$0.01 per request, however many agents it generates | Auto Agent Builder |
+| **Auto Agent Builder** | \$0.01 per request, however many agents it generates, except when the builder runs on an OpenRouter free model | Auto Agent Builder |
 | **Image** | \$0.02 per image, counted across `img` and `imgs` | Agent completions |
 | **Exa Search tool** | \$0.04 per request that enables `auto_search`, however many searches the agent runs | Agent completions |
 
 MCP servers and the `web_scraper` tool have no fee: only the tokens the agent uses are billed.
 
-On OpenRouter free models the tokens and the agent cost are \$0, but the image and search fees still apply, and so does the Auto Agent Builder's \$0.01. A run that costs \$0 deducts nothing, but it still counts toward your rate limits, and the \$1.00 minimum balance is still checked.
+On OpenRouter free models the tokens, the agent cost and the Auto Agent Builder's \$0.01 are \$0, but the image and search fees still apply. A run that costs \$0 deducts nothing, but it still counts toward your rate limits, and the \$1.00 minimum balance is still checked.
 
 ### By endpoint
 
@@ -168,7 +168,7 @@ On OpenRouter free models the tokens and the agent cost are \$0, but the image a
 | Graph Workflow | \$0.01 per agent (agents on free models excepted) plus each agent's tokens at its own model. No night-time discount. |
 | Batched Grid Workflow | \$0.01 per agent (agents on free models excepted) plus each agent's tokens at its own model. No night-time discount. |
 | Reasoning Agents | Tokens at the request's `model_name`; `self-consistency` input is billed once per sample. No per-agent fee, no night-time discount. |
-| Auto Agent Builder | \$0.01 per request plus tokens at the builder's model. |
+| Auto Agent Builder | \$0.01 per request plus tokens at the builder's model; \$0 in all on an OpenRouter free model. |
 | Decision Models | Tokens at each decision model's own price, listed by `GET /v1/decision/models`. See [Decision Models](/docs/documentation/capabilities/decision-models). |
 
 Some swarm types build agents of their own: the HierarchicalSwarm director, the MajorityVoting consensus agent, the CouncilAsAJudge aggregator and the LLMCouncil chairman. Their tokens are billed too, each at its own model, but the \$0.01 agent cost counts only the agents in your request. HeavySwarm builds all of its agents itself, so its tokens are priced at `heavy_swarm_worker_model_name`.
