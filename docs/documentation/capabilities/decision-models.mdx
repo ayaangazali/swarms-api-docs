@@ -186,7 +186,7 @@ On 2026-12-07 the list had five models: the TypeSafe models `jev-latest`, `jev-p
 ### Billing
 
 - A request costs `input_tokens × input_cost_per_1m / 1,000,000`, plus the same for output tokens. No night-time or other discount applies.
-- You're charged only after the model answers. A request that fails, including an unknown model or a provider error, is not charged.
+- You're charged only after the model answers. A request that fails, including an unknown model, a provider error or a malformed provider answer, is not charged.
 - Your purchased credit balance must be above the \$1.00 minimum, as on the other completion endpoints.
 - Decision completions count toward your [rate limits](/docs/documentation/resources/ratelimits) like other completions.
 
@@ -200,7 +200,7 @@ On 2026-12-07 the list had five models: the TypeSafe models `jev-latest`, `jev-p
 | `402` | Purchased credit balance at or below the \$1.00 minimum. Checked before the request body, the model and the rate limit, so it comes before a `400`, `422` or `429` | `{"error": {"type": "insufficient_credits", "message": "Insufficient credit balance", "detail": "<balance and top-up link>", "status_code": 402, "current_balance": <balance>, "minimum_required": 1.0, "upgrade_url": "https://cloud.swarms.world/settings"}}` |
 | `422` | Invalid request body | Validation errors: for example an unknown question `type`, empty `questions`, a `score` with no levels, a `noul` `criteria` key other than `true` or `false`, or `/v1/systemone` without `model` |
 | `429` | Rate limit exceeded | |
-| `502` | The decision model provider is unavailable | Retry shortly |
+| `502` | The decision model provider is unavailable, or returned an answer that does not match the response shape | Retry shortly |
 
 A `422` for an unknown question type, from production:
 
