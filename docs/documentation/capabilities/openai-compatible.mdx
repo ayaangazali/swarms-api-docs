@@ -91,6 +91,8 @@ The `url` field accepts both HTTPS URLs and base64-encoded data URIs (`data:imag
 
 Image parts from every message are attached to the run, including images in earlier turns, and each one is billed \$0.02 on every request. Resending a chat history that contains images bills those images again.
 
+A user message can be images alone, with no text part. The agent then runs on the images with the task "Respond to the attached image."
+
 ### Validation Rules
 
 - At least one message with `role: "user"` is required
@@ -1072,7 +1074,7 @@ For users already familiar with the native Swarms API, here is how the OpenAI re
 |---|---|---|
 | `model` | `AgentSpec.model_name` | Passed through as-is |
 | `messages` (system, developer) | `AgentSpec.system_prompt` | All of them, joined in order. Defaults to "You are a helpful assistant." if absent |
-| `messages` (last user) | `AgentCompletion.task` | The actual prompt the agent runs on |
+| `messages` (last user) | `AgentCompletion.task` | The actual prompt the agent runs on. A message with only images becomes "Respond to the attached image." |
 | `messages` (prior turns) | `AgentCompletion.history` | Every user, assistant and tool message except the final user message. An assistant turn's `tool_calls` and a tool result are rendered as text |
 | `messages` (image_url parts) | `AgentCompletion.img` / `imgs` | Extracted from the content parts of every message: `img` for one image, `imgs` for several |
 | `temperature` | `AgentSpec.temperature` | Defaults to 0.5 |
