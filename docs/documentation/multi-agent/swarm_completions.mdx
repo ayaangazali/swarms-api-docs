@@ -340,7 +340,9 @@ A run that sets `tasks` (an array of task strings, run one after another via `Sw
 | `422` | Validation error — see below |
 | `429` | Rate limit exceeded |
 | `500` | Internal server error |
-| `502` | `HierarchicalSwarm` only: the director returned no valid orders, so no agent ran. Nothing is charged |
+| `502` | No agent produced an answer: every agent's model call failed at the provider, or `HierarchicalSwarm`'s director returned no valid orders. Nothing is charged |
+
+A run in which every agent's model call fails at the provider returns the provider's error instead of a `200`, with the status that failure maps to: `404`, `400`, `429` or `502`, as on [agent completions](/docs/documentation/capabilities/agent#provider-errors). Nothing is charged. A run in which one agent fails and another answers still returns `200`, with the failed agent's turn in `output`.
 
 ### HTTPValidationError
 
