@@ -578,6 +578,7 @@ The response is a single JSON-RPC message. Because the server is stateless, ther
 | Insufficient credits | `isError: true` with the endpoint's `402` body | Check `credit_balance` |
 | Premium-only tool on a free plan | `isError: true` with the endpoint's `403` body | See `premium_endpoints` |
 | Long-running swarm | Client-side timeout | Raise the client's request timeout; large swarms can run for minutes |
+| Call still running after 890 seconds | `isError: true` with `<tool> did not finish within 890 seconds` | Don't call the tool again yet: the run continues and is billed as usual. Look for its result with `get_logs` |
 
 Because endpoint failures arrive as `isError: true` rather than thrown exceptions, always check that flag before parsing the result.
 
